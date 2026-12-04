@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<% if (previa) { %><meta name="robots" content="noindex"><% } %><title><%= c.title %></title><link rel="stylesheet" href="/css/base.css"></head>
+<body>
+<% if (previa) { %><p class="faixa">Pré-visualização (<%= c.status === 'published' ? 'publicado' : 'rascunho, não aparece no site' %>) · <a href="/admin/cases/<%= c.id %>/editar">Voltar ao editor</a></p><% } %>
+<article class="case"><a class="case-back" href="/#portfolio">← Voltar aos projetos</a><h1><%= c.title %></h1>
+<p class="meta"><%= CATEGORIAS[c.category] || '' %> <%= c.event_date ? '· ' + c.event_date : '' %> <%= c.location ? '· ' + c.location : '' %></p>
+<% if (c.description) { %><p class="lead"><%= c.description %></p><% } %>
+<% [['context','Contexto'],['objective','Objetivo'],['planning','Planejamento'],['experience','Experiência'],['execution','Execução'],['results','Resultado']].forEach(([k, n]) => { if (c[k]) { %>
+<section><h2><%= n %></h2><p><%= c[k] %></p></section><% } }) %>
+<% if (midias && midias.length) { %>
+<section class="galeria-publica" aria-label="Galeria de imagens e vídeos">
+<% midias.slice().sort((a, b) => Number(b.is_cover) - Number(a.is_cover) || a.position - b.position || a.id - b.id).forEach((midia) => { %>
+<figure class="item-publico">
+  <% if (midia.kind === 'image') { %>
+  <img src="<%= previa ? '/admin/cases/' + c.id + '/midias/' + midia.id + '/arquivo' : '/portfolio/' + c.slug + '/midias/' + midia.id + '/arquivo' %>" alt="<%= midia.alt || '' %>">
+  <% } else { %>
+  <video src="<%= previa ? '/admin/cases/' + c.id + '/midias/' + midia.id + '/arquivo' : '/portfolio/' + c.slug + '/midias/' + midia.id + '/arquivo' %>" controls preload="metadata"></video>
+  <% } %>
+  <% if (midia.alt) { %><figcaption><%= midia.alt %></figcaption><% } %>
+</figure>
+<% }) %>
+</section>
+<% } %>
+</article></body></html>

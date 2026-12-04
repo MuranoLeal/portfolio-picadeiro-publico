@@ -1,0 +1,266 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1f5e">
+  <meta name="description" content="Picadeiro — arte e produção de eventos, recreação e experiências para celebrar.">
+
+  <title><%= site.agencia?.nome || 'Picadeiro' %> | Arte e produção de eventos</title>
+
+  <script src="/js/home.js"></script>
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header id="topo" class="top">
+    <a class="logo" href="#topo" aria-label="Picadeiro — início">
+      <%= site.agencia?.nome || 'Picadeiro' %>
+    </a>
+
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a class="nav-cta" href="#orcamento">Orçamento</a>
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label="Alternar tema claro e escuro"
+        aria-pressed="false">
+        <svg
+          class="theme-icon"
+          data-theme-icon="light"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+        </svg>
+        <svg
+          class="theme-icon"
+          data-theme-icon="dark"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+          <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-label="Apresentação">
+      <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="none"
+          stroke="#f2b632" stroke-width="3"
+          stroke-dasharray="2 12" stroke-linecap="round"/>
+        <circle cx="200" cy="200" r="150" fill="#d6402b" opacity=".92"/>
+        <circle cx="200" cy="200" r="150" fill="none"
+          stroke="#fff" stroke-width="2"
+          stroke-dasharray="26 26" opacity=".7"/>
+        <circle cx="200" cy="200" r="104" fill="#12154a"/>
+        <circle cx="200" cy="200" r="60" fill="#f2b632"/>
+      </svg>
+
+      <div class="wrap">
+        <h1>Todo mundo entra na roda.</h1>
+
+        <p>
+          <%= site.agencia?.frase || 'Arte e produção de eventos' %>.
+          Recreação, encontros e celebrações com planejamento e atenção
+          a cada participante.
+        </p>
+
+        <div class="btns">
+          <a class="btn btn-primary" href="#orcamento">
+            Solicitar orçamento
+          </a>
+          <a class="btn btn-secondary" href="#portfolio">
+            Conheça nossos trabalhos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="wrap">
+        <h2>O que organizamos</h2>
+
+        <p class="lead">
+          Experiências pensadas para reunir pessoas, criar boas memórias
+          e transformar encontros em momentos especiais.
+        </p>
+
+        <div class="serv">
+          <article class="service-row featured">
+            <div>
+              <h3>Recreação infantil</h3>
+              <span class="tag">Especialidade</span>
+            </div>
+            <div>
+              <p>
+                Brincadeiras e atividades conduzidas por recreadores,
+                para festas, escolas, famílias e empresas.
+              </p>
+              <ul>
+                <li>Festas de aniversário</li>
+                <li>Eventos escolares e familiares</li>
+                <li>Colônias de férias e oficinas criativas</li>
+                <li>Gincanas e atividades temáticas</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <div><h3>Eventos corporativos</h3></div>
+            <div>
+              <p>
+                Programações e experiências para empresas,
+                equipes e seus convidados.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <div><h3>Eventos comemorativos</h3></div>
+            <div>
+              <p>
+                Planejamento e produção de celebrações
+                e encontros especiais.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <div><h3>Entretenimento e ativações</h3></div>
+            <div>
+              <p>
+                Experiências temáticas para marcas,
+                eventos e diferentes espaços.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="wrap">
+        <h2>Portfólio</h2>
+
+        <p class="lead">
+          Conheça os eventos realizados e as experiências
+          que construímos com cada cliente.
+        </p>
+
+        <% if (cases.length > 0) { %>
+          <% const categoriasPublicadas = [...new Set(cases.map(c => c.category).filter(Boolean))]; %>
+
+          <div class="filters" role="group" aria-label="Filtrar por categoria">
+            <a href="/#portfolio" data-filter="todos" aria-pressed="<%= !categoriaAtiva ? 'true' : 'false' %>"<% if (!categoriaAtiva) { %> aria-current="true"<% } %>>Todos</a>
+            <% (typeof categoriasPublicadas !== 'undefined' ? categoriasPublicadas : []).forEach((cat) => { %>
+              <a href="/?categoria=<%= cat %>#portfolio" data-filter="<%= cat %>" aria-pressed="<%= categoriaAtiva === cat ? 'true' : 'false' %>"<% if (categoriaAtiva === cat) { %> aria-current="true"<% } %>><%= CATEGORIAS[cat] %></a>
+            <% }) %>
+          </div>
+
+          <div class="portfolio-grid">
+            <% cases.forEach(c => { %>
+              <a
+                class="portfolio-card"
+                href="/portfolio/<%= encodeURIComponent(c.slug) %>"
+                data-category="<%= c.category || '' %>">
+
+                <div class="card-art <%= c.imagem_id ? 'has-cover' : 'has-motif' %>">
+                  <% if (c.imagem_id) { %>
+                    <img
+                      class="card-cover"
+                      src="/portfolio/<%= encodeURIComponent(c.slug) %>/midias/<%= c.imagem_id %>/arquivo"
+                      alt="<%= c.imagem_alt || '' %>"
+                      loading="lazy"
+                      decoding="async">
+                  <% } else { %>
+                    <span class="target-motif" aria-hidden="true"></span>
+                  <% } %>
+                </div>
+
+                <div class="card-info">
+                  <span class="tag">
+                    <%= CATEGORIAS[c.category] || c.category || 'Evento' %>
+                  </span>
+
+                  <h3><%= c.title %></h3>
+
+                  <% if (c.location) { %>
+                    <p><%= c.location %></p>
+                  <% } %>
+
+                  <span class="card-link">Ver case →</span>
+                </div>
+              </a>
+            <% }) %>
+          </div>
+        <% } else { %>
+          <div class="empty-portfolio">
+            <div class="empty-art" aria-hidden="true">
+              <span></span>
+            </div>
+            <div class="empty-copy">
+              <h3>Os primeiros projetos chegam em breve.</h3>
+              <p>
+                Estamos reunindo fotos, vídeos e a história de cada evento realizado.
+                Enquanto isso, conte o que você quer celebrar.
+              </p>
+              <a class="btn btn-primary" href="#orcamento">Solicitar orçamento</a>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </section>
+
+    <section id="orcamento" class="budget-section">
+      <div class="wrap">
+        <div class="cta-sec">
+          <h2>Conte o que você quer celebrar.</h2>
+
+          <p>
+            Conte um pouco sobre seu evento.
+            A equipe do Picadeiro poderá preparar uma proposta para você.
+          </p>
+
+          <% if (orcamentoUrl) { %>
+            <a class="btn btn-light" href="<%= orcamentoUrl %>" target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
+          <% } else { %>
+            <span class="btn btn-light" role="link" aria-disabled="true">Solicitar orçamento</span>
+            <p class="aviso" role="status">O formulário de orçamento estará disponível em breve.</p>
+          <% } %>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <% const _sp = typeof sitePublico !== 'undefined' ? sitePublico : { nome: (site && site.agencia && site.agencia.nome) || 'Picadeiro', avisosPendentes: !site || site.avisosPendentes !== false, whatsappUrl: '', email: '', emailHref: '', instagram: '', instagramUrl: '' }; %>
+      <% if (_sp.whatsappUrl || _sp.emailHref || _sp.instagramUrl) { %>
+        <div class="contact-links">
+          <% if (_sp.whatsappUrl) { %><a href="<%= _sp.whatsappUrl %>" target="_blank" rel="noopener noreferrer">WhatsApp</a><% } %>
+          <% if (_sp.emailHref) { %><a href="<%= _sp.emailHref %>"><%= _sp.email %></a><% } %>
+          <% if (_sp.instagramUrl) { %><a href="<%= _sp.instagramUrl %>" target="_blank" rel="noopener noreferrer"><%= _sp.instagram %></a><% } %>
+        </div>
+      <% } %>
+      <p>© <%= new Date().getFullYear() %> <%= _sp.nome %><% if (_sp.avisosPendentes) { %> — nome provisório. Informações institucionais sujeitas à confirmação.<% } %></p>
+    </div>
+  </footer>
+</body>
+</html>
