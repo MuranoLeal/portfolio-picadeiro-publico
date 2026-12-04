@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1b1f5e">
   <meta name="description" content="Picadeiro — arte e produção de eventos, recreação e experiências para celebrar.">
 
-  <title><%= site.agencia?.nome || 'Picadeiro' %> | Arte e produção de eventos</title>
+  <title>Picadeiros | Arte e produção de eventos</title>
 
   <script src="/js/home.js"></script>
   <link rel="stylesheet" href="/css/home.css">
@@ -17,7 +17,7 @@
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header id="topo" class="top">
     <a class="logo" href="#topo" aria-label="Picadeiro — início">
-      <%= site.agencia?.nome || 'Picadeiro' %>
+      Picadeiros
     </a>
 
     <nav aria-label="Principal">
@@ -77,7 +77,7 @@
         <h1>Todo mundo entra na roda.</h1>
 
         <p>
-          <%= site.agencia?.frase || 'Arte e produção de eventos' %>.
+          Arte e produção de eventos.
           Recreação, encontros e celebrações com planejamento e atenção
           a cada participante.
         </p>
@@ -164,53 +164,7 @@
           que construímos com cada cliente.
         </p>
 
-        <% if (cases.length > 0) { %>
-          <% const categoriasPublicadas = [...new Set(cases.map(c => c.category).filter(Boolean))]; %>
-
-          <div class="filters" role="group" aria-label="Filtrar por categoria">
-            <a href="/#portfolio" data-filter="todos" aria-pressed="<%= !categoriaAtiva ? 'true' : 'false' %>"<% if (!categoriaAtiva) { %> aria-current="true"<% } %>>Todos</a>
-            <% (typeof categoriasPublicadas !== 'undefined' ? categoriasPublicadas : []).forEach((cat) => { %>
-              <a href="/?categoria=<%= cat %>#portfolio" data-filter="<%= cat %>" aria-pressed="<%= categoriaAtiva === cat ? 'true' : 'false' %>"<% if (categoriaAtiva === cat) { %> aria-current="true"<% } %>><%= CATEGORIAS[cat] %></a>
-            <% }) %>
-          </div>
-
-          <div class="portfolio-grid">
-            <% cases.forEach(c => { %>
-              <a
-                class="portfolio-card"
-                href="/portfolio/<%= encodeURIComponent(c.slug) %>"
-                data-category="<%= c.category || '' %>">
-
-                <div class="card-art <%= c.imagem_id ? 'has-cover' : 'has-motif' %>">
-                  <% if (c.imagem_id) { %>
-                    <img
-                      class="card-cover"
-                      src="/portfolio/<%= encodeURIComponent(c.slug) %>/midias/<%= c.imagem_id %>/arquivo"
-                      alt="<%= c.imagem_alt || '' %>"
-                      loading="lazy"
-                      decoding="async">
-                  <% } else { %>
-                    <span class="target-motif" aria-hidden="true"></span>
-                  <% } %>
-                </div>
-
-                <div class="card-info">
-                  <span class="tag">
-                    <%= CATEGORIAS[c.category] || c.category || 'Evento' %>
-                  </span>
-
-                  <h3><%= c.title %></h3>
-
-                  <% if (c.location) { %>
-                    <p><%= c.location %></p>
-                  <% } %>
-
-                  <span class="card-link">Ver case →</span>
-                </div>
-              </a>
-            <% }) %>
-          </div>
-        <% } else { %>
+        
           <div class="empty-portfolio">
             <div class="empty-art" aria-hidden="true">
               <span></span>
@@ -224,7 +178,7 @@
               <a class="btn btn-primary" href="#orcamento">Solicitar orçamento</a>
             </div>
           </div>
-        <% } %>
+        
       </div>
     </section>
 
@@ -238,12 +192,9 @@
             A equipe do Picadeiro poderá preparar uma proposta para você.
           </p>
 
-          <% if (orcamentoUrl) { %>
-            <a class="btn btn-light" href="<%= orcamentoUrl %>" target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
-          <% } else { %>
-            <span class="btn btn-light" role="link" aria-disabled="true">Solicitar orçamento</span>
-            <p class="aviso" role="status">O formulário de orçamento estará disponível em breve.</p>
-          <% } %>
+          
+            <a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLSdhdP771M1g7D0Q7USB71-7jRejw2-Gcn2fg9od2Vxzdd1aMg/viewform" target="_blank" rel="noopener noreferrer">Solicitar orçamento</a>
+          
         </div>
       </div>
     </section>
@@ -251,15 +202,15 @@
 
   <footer>
     <div class="wrap">
-      <% const _sp = typeof sitePublico !== 'undefined' ? sitePublico : { nome: (site && site.agencia && site.agencia.nome) || 'Picadeiro', avisosPendentes: !site || site.avisosPendentes !== false, whatsappUrl: '', email: '', emailHref: '', instagram: '', instagramUrl: '' }; %>
-      <% if (_sp.whatsappUrl || _sp.emailHref || _sp.instagramUrl) { %>
+      
+      
         <div class="contact-links">
-          <% if (_sp.whatsappUrl) { %><a href="<%= _sp.whatsappUrl %>" target="_blank" rel="noopener noreferrer">WhatsApp</a><% } %>
-          <% if (_sp.emailHref) { %><a href="<%= _sp.emailHref %>"><%= _sp.email %></a><% } %>
-          <% if (_sp.instagramUrl) { %><a href="<%= _sp.instagramUrl %>" target="_blank" rel="noopener noreferrer"><%= _sp.instagram %></a><% } %>
+          <a href="https://wa.me/551127692323" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="mailto:contato@picadeiro.com.br">contato@picadeiro.com.br</a>
+          <a href="https://www.instagram.com/picadeiro/" target="_blank" rel="noopener noreferrer">@picadeiro</a>
         </div>
-      <% } %>
-      <p>© <%= new Date().getFullYear() %> <%= _sp.nome %><% if (_sp.avisosPendentes) { %> — nome provisório. Informações institucionais sujeitas à confirmação.<% } %></p>
+      
+      <p>© 2026 Picadeiros — nome provisório. Informações institucionais sujeitas à confirmação.</p>
     </div>
   </footer>
 </body>
